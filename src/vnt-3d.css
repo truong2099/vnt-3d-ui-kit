@@ -1,0 +1,151 @@
+/* ==========================================================================
+   VNT 3D UI Kit — Stylesheet (src/vnt-3d.css)
+   Light & Dark tokens · Desktop-gated 3D Tilt · Pill Glide · 3D Orbit
+   ========================================================================== */
+
+:root {
+  --vnt-bg: #eef1f7;
+  --vnt-surface: #ffffff;
+  --vnt-surface-soft: #f6f8fc;
+  --vnt-border: #d4dbe8;
+  --vnt-ink: #111827;
+  --vnt-ink-muted: #55607a;
+  --vnt-accent: #2563eb;
+  --vnt-inverse: #0f172a;
+  --vnt-inverse-ink: #f8fafc;
+  --vnt-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --vnt-shadow-tilt: 0 24px 48px rgba(15, 23, 42, 0.16);
+}
+
+html[data-mode="dark"] {
+  --vnt-bg: #0a0d1a;
+  --vnt-surface: #14192e;
+  --vnt-surface-soft: #101528;
+  --vnt-border: #263152;
+  --vnt-ink: #f1f5f9;
+  --vnt-ink-muted: #94a3b8;
+  --vnt-accent: #60a5fa;
+  --vnt-inverse: #f1f5f9;
+  --vnt-inverse-ink: #0a0d1a;
+  --vnt-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+  --vnt-shadow-tilt: 0 26px 56px rgba(0, 0, 0, 0.65);
+}
+
+/* 1. 3D Tilt Card */
+.vnt-tilt-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--vnt-border);
+  background: var(--vnt-surface);
+  box-shadow: var(--vnt-shadow);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.vnt-tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--vnt-mx, 50%) var(--vnt-my, 50%),
+    rgba(96, 165, 250, 0.18),
+    transparent 62%
+  );
+  transition: opacity 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vnt-tilt-card.is-tilting {
+    border-color: var(--vnt-accent);
+    box-shadow: var(--vnt-shadow-tilt);
+  }
+  .vnt-tilt-card.is-tilting::after {
+    opacity: 1;
+  }
+}
+
+/* 2. Sliding Pill Tabs */
+.vnt-has-glide {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--vnt-border);
+  background: var(--vnt-surface-soft);
+}
+
+.vnt-pill-glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--vnt-inverse);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease;
+}
+
+.vnt-has-glide > [role="tab"] {
+  position: relative;
+  z-index: 1;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vnt-ink-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.24s ease;
+}
+
+.vnt-has-glide > [role="tab"].is-active {
+  color: var(--vnt-inverse-ink);
+}
+
+/* 3. Cylindrical 3D Orbit Carousel */
+.vnt-orbit-viewport {
+  position: relative;
+  height: 360px;
+  perspective: 1150px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.vnt-orbit-viewport:active {
+  cursor: grabbing;
+}
+
+.vnt-orbit-stage {
+  position: relative;
+  width: 240px;
+  height: 220px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vnt-orbit-item {
+  position: absolute;
+  inset: 0;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--vnt-border);
+  background: var(--vnt-surface);
+  box-shadow: var(--vnt-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: visible;
+}

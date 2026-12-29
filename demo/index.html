@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VNT 3D UI Kit — Interactive Playground</title>
+  <link rel="stylesheet" href="../src/vnt-3d.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+      background: var(--vnt-bg);
+      color: var(--vnt-ink);
+      min-height: 100vh;
+      padding: 40px 20px 64px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.02em; }
+    h2 { font-size: 1.15rem; margin-bottom: 14px; }
+    p.lead { color: var(--vnt-ink-muted); margin-top: 6px; font-size: 0.94rem; }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--vnt-border);
+      background: var(--vnt-surface);
+      color: var(--vnt-ink);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card-pad { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .tag { font-family: monospace; font-size: 0.72rem; color: var(--vnt-accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    .controls { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>✨ VNT 3D UI Kit Playground</h1>
+        <p class="lead">Di chuột lên các thẻ (máy tính), chuyển tab trượt mượt hoặc kéo xoay vòng quỹ đạo 3D.</p>
+      </div>
+      <button type="button" id="themeBtn" class="btn">Đổi Sáng / Tối</button>
+    </header>
+
+    <section>
+      <h2>1. Sliding Pill Tabs</h2>
+      <div id="demoTabs" role="tablist">
+        <button type="button" role="tab" class="is-active" data-filter="all">Tất cả (3)</button>
+        <button type="button" role="tab" data-filter="3d">3D Motion</button>
+        <button type="button" role="tab" data-filter="ai">AI Workflows</button>
+        <button type="button" role="tab" data-filter="api">REST API</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Spring-Physics 3D Tilt Cards (Desktop Mouse Only)</h2>
+      <div class="grid">
+        <article class="vnt-tilt-card card-pad">
+          <span class="tag">01 / 3D MOTION</span>
+          <h3>Spring Tilt Engine</h3>
+          <p class="lead">Nội suy lò xo 60fps với vệt sáng specular theo con trỏ chuột và tự tắt trên màn cảm ứng.</p>
+        </article>
+        <article class="vnt-tilt-card card-pad">
+          <span class="tag">02 / AI SKILLS</span>
+          <h3>Agent Playbooks</h3>
+          <p class="lead">Chuẩn hóa quy trình triển khai UI, VPS và kiểm thử tự động cho Coding Agents.</p>
+        </article>
+        <article class="vnt-tilt-card card-pad">
+          <span class="tag">03 / AUTOMATION</span>
+          <h3>VNT Ecosystem</h3>
+          <p class="lead">Hệ sinh thái 8 nền tảng web tự động hóa 24/7 tại ngoctruong.cv &amp; ngoctruong.cv/hub.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Interactive 3D Cylindrical Orbit Carousel</h2>
+      <div id="orbitViewport" class="vnt-orbit-viewport">
+        <div id="orbitStage" class="vnt-orbit-stage">
+          <div class="vnt-orbit-item"><span class="tag">01</span><strong>VNT Store</strong><span class="lead">vntsotre.site</span></div>
+          <div class="vnt-orbit-item"><span class="tag">02</span><strong>VNT OTP</strong><span class="lead">otpvnt.shop</span></div>
+          <div class="vnt-orbit-item"><span class="tag">03</span><strong>Locket PWA</strong><span class="lead">locket.vntsotre.site</span></div>
+          <div class="vnt-orbit-item"><span class="tag">04</span><strong>Thiệp 3D</strong><span class="lead">thiep.ngoctruong.cv</span></div>
+          <div class="vnt-orbit-item"><span class="tag">05</span><strong>VNT AI Skills</strong><span class="lead">github.com/truong2099</span></div>
+          <div class="vnt-orbit-item"><span class="tag">06</span><strong>3D Hub</strong><span class="lead">ngoctruong.cv/hub</span></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" id="prevBtn" class="btn">← Trước</button>
+        <button type="button" id="autoBtn" class="btn">Tự xoay: Bật</button>
+        <button type="button" id="nextBtn" class="btn">Tiếp →</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { bindTiltCards, createPillGlide, createOrbitCarousel } from '../src/index.js';
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-mode') === 'dark';
+      if (dark) document.documentElement.removeAttribute('data-mode');
+      else document.documentElement.setAttribute('data-mode', 'dark');
+    });
+
+    bindTiltCards('.vnt-tilt-card');
+
+    const tabsEl = document.getElementById('demoTabs');
+    const glide = createPillGlide(tabsEl);
+    tabsEl.addEventListener('click', (e) => {
+      const tab = e.target.closest('[role="tab"]');
+      if (!tab) return;
+      tabsEl.querySelectorAll('[role="tab"]').forEach((b) => b.classList.toggle('is-active', b === tab));
+      glide.sync();
+    });
+
+    const orbit = createOrbitCarousel(
+      document.getElementById('orbitStage'),
+      document.getElementById('orbitViewport')
+    );
+    document.getElementById('prevBtn').addEventListener('click', () => orbit.prev());
+    document.getElementById('nextBtn').addEventListener('click', () => orbit.next());
+    const autoBtn = document.getElementById('autoBtn');
+    autoBtn.addEventListener('click', () => {
+      orbit.setAuto(!orbit.isAuto());
+      autoBtn.textContent = `Tự xoay: ${orbit.isAuto() ? 'Bật' : 'Tắt'}`;
+    });
+  </script>
+</body>
+</html>

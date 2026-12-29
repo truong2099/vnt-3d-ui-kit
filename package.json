@@ -1,0 +1,25 @@
+{
+  "name": "vnt-3d-ui-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency 3D UI primitives: spring-physics tilt cards, interactive 3D orbit carousel, and smooth sliding pill tabs",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./css": "./src/vnt-3d.css"
+  },
+  "scripts": {
+    "check": "node --check src/index.js src/tilt-card.js src/pill-glide.js src/orbit-carousel.js",
+    "test": "node --check src/index.js src/tilt-card.js src/pill-glide.js src/orbit-carousel.js"
+  },
+  "keywords": [
+    "3d-ui",
+    "tilt-card",
+    "orbit-carousel",
+    "micro-interactions",
+    "vanilla-js",
+    "css-animations"
+  ],
+  "author": "Vũ Ngọc Trường <vungoctruong22@gmail.com> (https://ngoctruong.cv)",
+  "license": "MIT"
+}
